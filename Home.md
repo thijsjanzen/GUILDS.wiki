@@ -18,12 +18,14 @@ The package has now generated a nice species abundance distribution. Using the f
 ```{r}
 preston_plot(abund)
 ```
+![preston_plot1](http://i.imgur.com/wMxsJiv.png)
 
 We can even do better, using the function ```expected.SAD``` we can calculate the expected number of individuals per species. Furthermore, we can easily add this to our plot:
 ```{r}
 abund.expect <- expected.SAD(theta, m, J)
 preston_plot(abund, abund.expect)
 ```
+![preston_plot2](http://i.imgur.com/yko1CCW.png)
 
 We can clearly see that the simulated abundance distribution closely matches the expected distribution, although the stochastic nature of the simulation has caused some small deviations. Using the Etienne Sampling Formula we can now estimate theta and m, using maximum likelihood. Because we already know the real values (those are the values that we used to simulate the data), we can nicely crosscheck whether the Etienne Sampling Formula yields good results. We start the maximum likelihood at three different starting points, to compare convergence.
 ```{r}
